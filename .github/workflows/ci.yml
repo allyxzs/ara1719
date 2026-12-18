@@ -1,0 +1,26 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  testes:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Tests and deterministic checks
+        run: |
+          chmod +x bin/ara1719
+          ./bin/ara1719 --version
+          make check
+      - name: Demo and example
+        run: |
+          ./bin/ara1719 demo
+          ./bin/ara1719 assess exemplo/assess.json
+      - name: Deterministic chart
+        run: |
+          ./bin/ara1719 grafico /tmp/ara1719-grafico.svg
+          diff assets/grafico.svg /tmp/ara1719-grafico.svg
