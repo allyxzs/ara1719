@@ -1,0 +1,10 @@
+{
+  "sleepHours": 6.5,
+  "painLevel": 2,
+  "loadIncreasePct": 14,
+  "daysSinceRest": 5,
+  "warmupDone": false,
+  "footwearOk": true,
+  "surfaceOk": true,
+  "hydrated": true
+}
